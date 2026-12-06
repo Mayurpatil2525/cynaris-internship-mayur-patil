@@ -27,7 +27,7 @@ This project combines SQL, Python, Machine Learning, and Power BI to transform r
 | NumPy | Numerical operations |
 | Matplotlib | Data visualization |
 | Scikit-learn | Machine Learning |
-| MySQL | SQL-based data analysis |
+| MySQL | SQL-based business analysis |
 | Power BI | Interactive dashboard |
 | Git & GitHub | Version control |
 
@@ -97,14 +97,25 @@ Important fields include:
 
 A Linear Regression model was developed using historical monthly sales data.
 
+The model used the following input features:
+
+- Month_Number
+- Month
+
+The dataset was split chronologically into training and testing periods. The first 40 months were used for training, while the remaining 8 months were used for testing.
+
+A Seasonal Naive Baseline was used to compare the model's performance.
+
 ### Model Performance
 
-| Metric | Result |
-|---|---:|
-| Mean Absolute Error (MAE) | 10,713.92 |
-| Root Mean Squared Error (RMSE) | 16,873.32 |
+| Model | MAE | RMSE |
+|---|---:|---:|
+| Seasonal Naive Baseline | 18,515.40 | 21,258.82 |
+| Linear Regression | 10,713.92 | 16,873.32 |
 
-The model generated estimated sales forecasts for the next six months.
+The Linear Regression model achieved lower MAE and RMSE than the Seasonal Naive Baseline on the selected test period.
+
+The model generated estimated monthly sales forecasts for January–June 2018.
 
 These results are preliminary estimates from a simple Linear Regression model. Further validation and comparison with other forecasting methods are required before using the predictions for actual business decisions.
 
@@ -159,7 +170,8 @@ cynaris-internship-mayur-patil/
 │   │   ├── sales_forecasting.py
 │   │   └── test_connection.py
 │   │
-│   └── Sales_Analysis_Queries.sql
+│   ├── Sales_Analysis_Queries.sql
+│   └── Superstore_Sales_Dashboard.pbix
 │
 ├── README.md
 ├── requirements.txt
